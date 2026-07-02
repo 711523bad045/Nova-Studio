@@ -13,14 +13,14 @@ export default function Button({
   variant = "primary",
 }: ButtonProps) {
   const base =
-    "inline-flex items-center justify-center rounded-xl px-6 py-3 text-sm font-semibold transition-all duration-300";
+    "inline-flex items-center justify-center rounded-full px-7 py-3.5 text-sm font-medium tracking-tight transition-all duration-300";
 
   const styles = {
     primary:
-      "bg-indigo-600 text-white shadow-lg shadow-indigo-600/20 hover:bg-indigo-700 hover:-translate-y-1",
+      "bg-[#1d1d1f] text-white hover:bg-indigo-600 hover:-translate-y-0.5 dark:bg-white dark:text-[#1d1d1f] dark:hover:bg-indigo-400 dark:hover:text-white",
 
     secondary:
-      "border border-slate-300 bg-white text-slate-900 hover:border-indigo-600 hover:text-indigo-600 dark:border-slate-700 dark:bg-slate-900 dark:text-white dark:hover:border-indigo-500 dark:hover:text-indigo-400",
+      "border border-[#d2d2d7] bg-transparent text-[#1d1d1f] hover:border-[#1d1d1f] dark:border-[#424245] dark:text-[#f5f5f7] dark:hover:border-[#f5f5f7]",
   };
 
   return (

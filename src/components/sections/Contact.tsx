@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Container from "@/components/ui/Container";
 import SectionHeading from "@/components/ui/SectionHeading";
+import ContactInfoCard from "@/components/ui/ContactInfoCard";
 import { MapPin, Mail, Phone, Send } from "lucide-react";
 
 export default function Contact() {
@@ -48,10 +49,13 @@ export default function Contact() {
     setLoading(false);
   }
 
+  const inputStyles =
+    "w-full rounded-xl border border-[#d2d2d7] bg-white p-4 text-[#1d1d1f] outline-none transition placeholder:text-[#86868b] focus:border-indigo-600 dark:border-[#2c2c2e] dark:bg-[#161617] dark:text-[#f5f5f7] dark:focus:border-indigo-400";
+
   return (
     <section
       id="contact"
-      className="bg-slate-50 py-28"
+      className="bg-[#f5f5f7] py-28 transition-colors duration-300 dark:bg-[#161617]"
     >
       <Container>
 
@@ -67,56 +71,23 @@ export default function Contact() {
 
           <div className="space-y-6">
 
-            <div className="flex gap-4 rounded-3xl bg-white p-6 shadow-sm transition hover:shadow-md">
-              <MapPin
-                className="text-indigo-600"
-                size={28}
-              />
+            <ContactInfoCard
+              icon={<MapPin size={24} />}
+              title="Office"
+              value="Chennai, Tamil Nadu, India"
+            />
 
-              <div>
-                <h3 className="font-semibold text-slate-900">
-                  Office
-                </h3>
+            <ContactInfoCard
+              icon={<Mail size={24} />}
+              title="Email"
+              value="hello@novastudio.com"
+            />
 
-                <p className="text-slate-600">
-                  Chennai, Tamil Nadu, India
-                </p>
-              </div>
-            </div>
-
-            <div className="flex gap-4 rounded-3xl bg-white p-6 shadow-sm transition hover:shadow-md">
-              <Mail
-                className="text-indigo-600"
-                size={28}
-              />
-
-              <div>
-                <h3 className="font-semibold text-slate-900">
-                  Email
-                </h3>
-
-                <p className="text-slate-600">
-                  hello@novastudio.com
-                </p>
-              </div>
-            </div>
-
-            <div className="flex gap-4 rounded-3xl bg-white p-6 shadow-sm transition hover:shadow-md">
-              <Phone
-                className="text-indigo-600"
-                size={28}
-              />
-
-              <div>
-                <h3 className="font-semibold text-slate-900">
-                  Phone
-                </h3>
-
-                <p className="text-slate-600">
-                  +91 98765 43210
-                </p>
-              </div>
-            </div>
+            <ContactInfoCard
+              icon={<Phone size={24} />}
+              title="Phone"
+              value="+91 98765 43210"
+            />
 
           </div>
 
@@ -124,7 +95,7 @@ export default function Contact() {
 
           <form
             onSubmit={handleSubmit}
-            className="space-y-5 rounded-3xl bg-white p-8 shadow-sm"
+            className="space-y-5 rounded-3xl border border-[#d2d2d7] bg-white p-8 transition-colors duration-300 dark:border-[#2c2c2e] dark:bg-[#1d1d1f]"
           >
 
             <input
@@ -138,7 +109,7 @@ export default function Contact() {
                   name: e.target.value,
                 })
               }
-              className="w-full rounded-xl border border-slate-300 p-4 outline-none transition focus:border-indigo-600"
+              className={inputStyles}
             />
 
             <input
@@ -152,7 +123,7 @@ export default function Contact() {
                   email: e.target.value,
                 })
               }
-              className="w-full rounded-xl border border-slate-300 p-4 outline-none transition focus:border-indigo-600"
+              className={inputStyles}
             />
 
             <textarea
@@ -166,13 +137,13 @@ export default function Contact() {
                   message: e.target.value,
                 })
               }
-              className="w-full rounded-xl border border-slate-300 p-4 outline-none transition focus:border-indigo-600"
+              className={inputStyles}
             />
 
             <button
               type="submit"
               disabled={loading}
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 py-4 font-semibold text-white transition hover:bg-indigo-700 disabled:opacity-60"
+              className="flex w-full items-center justify-center gap-2 rounded-full bg-[#1d1d1f] py-4 font-medium text-white transition-all duration-300 hover:bg-indigo-600 disabled:opacity-60 dark:bg-white dark:text-[#1d1d1f] dark:hover:bg-indigo-400 dark:hover:text-white"
             >
               <Send size={18} />
               {loading ? "Sending..." : "Send Message"}
@@ -182,8 +153,8 @@ export default function Contact() {
               <p
                 className={`text-center text-sm ${
                   success.startsWith("✅")
-                    ? "text-green-600"
-                    : "text-red-600"
+                    ? "text-green-600 dark:text-green-400"
+                    : "text-red-600 dark:text-red-400"
                 }`}
               >
                 {success}

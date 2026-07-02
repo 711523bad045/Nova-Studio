@@ -48,7 +48,7 @@ export default function RootLayout({
       suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable}`}
     >
-      <body className="min-h-screen bg-white text-slate-900 transition-colors duration-300 dark:bg-slate-950 dark:text-white">
+      <body className="min-h-screen bg-[#fbfbfd] font-sans text-[#1d1d1f] antialiased transition-colors duration-300 dark:bg-black dark:text-[#f5f5f7]">
         <ThemeProvider>
           {children}
         </ThemeProvider>

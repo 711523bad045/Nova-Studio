@@ -7,7 +7,7 @@ export default function Portfolio() {
   return (
     <section
       id="portfolio"
-      className="bg-white dark:bg-slate-950 py-28"
+      className="bg-white py-28 transition-colors duration-300 dark:bg-black"
     >
       <Container>
 

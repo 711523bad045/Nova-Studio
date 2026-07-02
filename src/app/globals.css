@@ -1,7 +1,13 @@
 @import "tailwindcss";
 
+/* Tailwind v4 defaults dark: to prefers-color-scheme — this line rebinds it
+   to the .dark class next-themes toggles on <html>, so the toggle actually
+   works site-wide instead of just flipping the native scrollbar. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme inline {
-  --font-sans: var(--font-jakarta);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
 
   --color-primary: #4f46e5;
   --color-secondary: #7c3aed;
@@ -18,6 +24,9 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
   transition:
     background-color 300ms ease,
     color 300ms ease;
@@ -26,8 +35,28 @@ body {
 button,
 input,
 textarea {
+  font-family: inherit;
   transition:
     background-color 300ms ease,
     color 300ms ease,
     border-color 300ms ease;
+}
+
+::selection {
+  background-color: #4f46e5;
+  color: #ffffff;
+}
+
+:focus-visible {
+  outline: 2px solid #4f46e5;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

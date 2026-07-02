@@ -57,7 +57,7 @@ export default function SupportWidget() {
           content: data.reply,
         },
       ]);
-    } catch (err) {
+    } catch {
       setMessages((prev) => [
         ...prev,
         {
@@ -75,22 +75,23 @@ export default function SupportWidget() {
       {/* Floating Button */}
       <button
         onClick={() => setOpen(!open)}
-        className="fixed bottom-6 right-6 z-50 flex h-16 w-16 items-center justify-center rounded-full bg-indigo-600 text-white shadow-2xl"
+        className="fixed bottom-6 right-6 z-50 flex h-16 w-16 items-center justify-center rounded-full bg-[#1d1d1f] text-white shadow-2xl transition-all duration-300 hover:bg-indigo-600 dark:bg-white dark:text-[#1d1d1f] dark:hover:bg-indigo-400 dark:hover:text-white"
+        aria-label="Toggle support chat"
       >
         {open ? <X size={26} /> : <MessageCircle size={28} />}
       </button>
 
       {open && (
-        <div className="fixed bottom-28 right-6 z-50 flex h-[550px] w-[360px] flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-2xl">
+        <div className="fixed bottom-28 right-6 z-50 flex h-[550px] w-[360px] flex-col overflow-hidden rounded-3xl border border-[#d2d2d7] bg-white shadow-2xl transition-colors duration-300 dark:border-[#2c2c2e] dark:bg-[#1d1d1f]">
 
           {/* Header */}
 
-          <div className="flex items-center gap-3 bg-indigo-600 p-5 text-white">
+          <div className="flex items-center gap-3 bg-indigo-600 p-5 text-white dark:bg-indigo-500">
 
             <Bot />
 
             <div>
-              <h3 className="font-bold">
+              <h3 className="font-semibold">
                 Nova AI
               </h3>
 
@@ -111,8 +112,8 @@ export default function SupportWidget() {
                 key={index}
                 className={`rounded-2xl p-3 text-sm ${
                   msg.role === "user"
-                    ? "ml-auto w-fit bg-indigo-600 text-white"
-                    : "mr-auto max-w-[90%] bg-slate-100"
+                    ? "ml-auto w-fit bg-indigo-600 text-white dark:bg-indigo-500"
+                    : "mr-auto max-w-[90%] bg-[#f5f5f7] text-[#1d1d1f] dark:bg-[#2c2c2e] dark:text-[#f5f5f7]"
                 }`}
               >
                 {msg.content}
@@ -122,7 +123,7 @@ export default function SupportWidget() {
 
             {loading && (
 
-              <div className="rounded-2xl bg-slate-100 p-3 text-sm">
+              <div className="rounded-2xl bg-[#f5f5f7] p-3 text-sm text-[#6e6e73] dark:bg-[#2c2c2e] dark:text-[#86868b]">
                 Nova AI is typing...
               </div>
 
@@ -132,7 +133,7 @@ export default function SupportWidget() {
 
           {/* Input */}
 
-          <div className="flex gap-2 border-t p-3">
+          <div className="flex gap-2 border-t border-[#d2d2d7] p-3 dark:border-[#2c2c2e]">
 
             <input
               value={message}
@@ -141,12 +142,12 @@ export default function SupportWidget() {
                 if (e.key === "Enter") sendMessage();
               }}
               placeholder="Ask something..."
-              className="flex-1 rounded-xl border px-4 py-3 outline-none"
+              className="flex-1 rounded-xl border border-[#d2d2d7] bg-white px-4 py-3 text-[#1d1d1f] outline-none transition placeholder:text-[#86868b] focus:border-indigo-600 dark:border-[#2c2c2e] dark:bg-[#161617] dark:text-[#f5f5f7] dark:focus:border-indigo-400"
             />
 
             <button
               onClick={sendMessage}
-              className="rounded-xl bg-indigo-600 px-4 text-white"
+              className="rounded-xl bg-indigo-600 px-4 text-white transition hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-400"
             >
               <Send size={18} />
             </button>

@@ -4,7 +4,7 @@ import Button from "@/components/ui/Button";
 
 export default function Hero() {
   return (
-    <section className="relative overflow-hidden bg-white transition-colors duration-300 dark:bg-[#050816]">
+    <section className="relative overflow-hidden bg-[#fbfbfd] transition-colors duration-300 dark:bg-black">
 
       {/* Light Glow */}
       <div className="absolute left-20 top-20 h-72 w-72 rounded-full bg-indigo-200 blur-3xl opacity-40 dark:hidden"></div>
@@ -28,15 +28,17 @@ export default function Hero() {
               ✨ AI Powered Design Studio
             </span>
 
-            <h1 className="mt-8 text-6xl font-extrabold leading-tight tracking-tight text-slate-900 transition-colors md:text-8xl dark:text-white">
+            <h1 className="mt-8 text-6xl font-semibold leading-[1.05] tracking-tight text-[#1d1d1f] transition-colors md:text-8xl dark:text-[#f5f5f7]">
               Designing
               <br />
               Digital Experiences
               <br />
-              That Inspire Growth.
+              <span className="bg-gradient-to-r from-indigo-600 to-purple-500 bg-clip-text text-transparent dark:from-indigo-400 dark:to-purple-400">
+                That Inspire Growth.
+              </span>
             </h1>
 
-            <p className="mt-8 max-w-2xl text-lg leading-8 text-slate-600 transition-colors dark:text-slate-400">
+            <p className="mt-8 max-w-2xl text-lg leading-8 text-[#6e6e73] transition-colors dark:text-[#86868b]">
               We help startups and businesses create modern websites,
               beautiful user interfaces and memorable digital products
               through strategy, UI/UX design and development.
@@ -58,15 +60,15 @@ export default function Hero() {
             <div className="mt-10 flex items-center gap-4">
 
               <div className="flex -space-x-3">
-                <div className="h-10 w-10 rounded-full border-2 border-white bg-indigo-200 dark:border-slate-900"></div>
+                <div className="h-10 w-10 rounded-full border-2 border-[#fbfbfd] bg-indigo-200 dark:border-black"></div>
 
-                <div className="h-10 w-10 rounded-full border-2 border-white bg-purple-200 dark:border-slate-900"></div>
+                <div className="h-10 w-10 rounded-full border-2 border-[#fbfbfd] bg-purple-200 dark:border-black"></div>
 
-                <div className="h-10 w-10 rounded-full border-2 border-white bg-sky-200 dark:border-slate-900"></div>
+                <div className="h-10 w-10 rounded-full border-2 border-[#fbfbfd] bg-sky-200 dark:border-black"></div>
               </div>
 
-              <p className="text-sm text-slate-600 transition-colors dark:text-slate-400">
-                Trusted by <strong className="text-slate-900 dark:text-white">50+</strong>{" "}
+              <p className="text-sm text-[#6e6e73] transition-colors dark:text-[#86868b]">
+                Trusted by <strong className="text-[#1d1d1f] dark:text-[#f5f5f7]">50+</strong>{" "}
                 startups worldwide
               </p>
 
@@ -86,7 +88,7 @@ export default function Hero() {
               width={1100}
               height={900}
               priority
-              className="relative w-full rounded-[32px] border border-slate-200 shadow-2xl transition-all duration-300 dark:border-slate-800 dark:shadow-indigo-950/20"
+              className="relative w-full rounded-[32px] border border-[#d2d2d7] shadow-2xl transition-all duration-300 dark:border-[#2c2c2e] dark:shadow-indigo-950/20"
             />
 
           </div>

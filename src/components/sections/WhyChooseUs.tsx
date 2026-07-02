@@ -13,9 +13,13 @@ const features = [
 
 export default function WhyChooseUs() {
   return (
-    <section className="bg-slate-900 py-28">
-      <Container>
+    <section className="relative overflow-hidden bg-[#0a0a0c] py-28">
+
+      <div className="absolute left-1/2 top-0 h-[400px] w-[600px] -translate-x-1/2 rounded-full bg-indigo-600/10 blur-[140px]"></div>
+
+      <Container className="relative">
         <SectionHeading
+          onDark
           badge="Why Choose Us"
           title="Building Products That Deliver Results"
           description="We combine creativity, strategy and modern development practices to build products users love."
@@ -31,10 +35,10 @@ export default function WhyChooseUs() {
           {features.map((feature) => (
             <div
               key={feature}
-              className="flex items-center gap-3 rounded-2xl bg-white dark:bg-slate-800 p-5 shadow-sm"
+              className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.04] p-5"
             >
-              <CheckCircle2 className="text-indigo-600" />
-              <span className="font-medium  dark:text-white">
+              <CheckCircle2 className="text-indigo-400" />
+              <span className="font-medium text-[#f5f5f7]">
                 {feature}
               </span>
             </div>

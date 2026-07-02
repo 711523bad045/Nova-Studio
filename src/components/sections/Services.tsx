@@ -8,7 +8,7 @@ export default function Services() {
   return (
     <section
       id="services"
-      className="bg-slate-50 dark:bg-slate-900 py-28"
+      className="bg-[#f5f5f7] py-28 transition-colors duration-300 dark:bg-[#161617]"
     >
       <Container>
 
