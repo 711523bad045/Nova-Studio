@@ -6,6 +6,7 @@ import Portfolio from "@/components/sections/Portfolio";
 import WhyChooseUs from "@/components/sections/WhyChooseUs";
 import SupportWidget from "@/components/sections/SupportWidget";
 import Contact from "@/components/sections/Contact";
+import Footer from "@/components/layout/Footer";
 
 export default function Home() {
   return (
@@ -20,6 +21,7 @@ export default function Home() {
         <WhyChooseUs />
         <SupportWidget />
         <Contact />
+        <Footer />
       </main>
     </>
   );

@@ -1,12 +1,7 @@
 import Link from "next/link";
 import Container from "@/components/ui/Container";
-import {
-  Github,
-  Twitter,
-  Linkedin,
-  Instagram,
-  ArrowUpRight,
-} from "lucide-react";
+import Reveal from "@/components/ui/Reveal";
+import { ArrowUpRight, Mail } from "lucide-react";
 
 const footerLinks = {
   Studio: [
@@ -28,12 +23,7 @@ const footerLinks = {
   ],
 };
 
-const socials = [
-  { icon: Twitter, href: "#", label: "Twitter" },
-  { icon: Linkedin, href: "#", label: "LinkedIn" },
-  { icon: Instagram, href: "#", label: "Instagram" },
-  { icon: Github, href: "#", label: "GitHub" },
-];
+const socials = ["Twitter", "LinkedIn", "Instagram", "GitHub"];
 
 export default function Footer() {
   return (
@@ -44,7 +34,7 @@ export default function Footer() {
 
           {/* Brand */}
 
-          <div className="max-w-sm">
+          <Reveal className="max-w-sm">
 
             <Link
               href="/"
@@ -59,26 +49,33 @@ export default function Footer() {
               beautiful user interfaces and memorable digital products.
             </p>
 
-            <div className="mt-7 flex items-center gap-3">
-              {socials.map(({ icon: Icon, href, label }) => (
+            <a
+              href="mailto:hello@novastudio.com"
+              className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-[#1d1d1f] transition hover:text-indigo-600 dark:text-[#f5f5f7] dark:hover:text-indigo-400"
+            >
+              <Mail size={16} />
+              hello@novastudio.com
+            </a>
+
+            <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2">
+              {socials.map((label) => (
                 <a
                   key={label}
-                  href={href}
-                  aria-label={label}
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-[#d2d2d7] text-[#1d1d1f] transition-all duration-300 hover:-translate-y-0.5 hover:border-indigo-600 hover:text-indigo-600 dark:border-[#2c2c2e] dark:text-[#f5f5f7] dark:hover:border-indigo-400 dark:hover:text-indigo-400"
+                  href="#"
+                  className="text-sm text-[#6e6e73] transition hover:text-indigo-600 dark:text-[#86868b] dark:hover:text-indigo-400"
                 >
-                  <Icon size={18} />
+                  {label}
                 </a>
               ))}
             </div>
 
-          </div>
+          </Reveal>
 
           {/* Link columns */}
 
           <div className="grid grid-cols-2 gap-10 sm:grid-cols-3">
-            {Object.entries(footerLinks).map(([section, links]) => (
-              <div key={section}>
+            {Object.entries(footerLinks).map(([section, links], index) => (
+              <Reveal key={section} delay={index * 80}>
 
                 <h4 className="text-sm font-semibold text-[#1d1d1f] dark:text-[#f5f5f7]">
                   {section}
@@ -97,7 +94,7 @@ export default function Footer() {
                   ))}
                 </ul>
 
-              </div>
+              </Reveal>
             ))}
           </div>
 
@@ -105,6 +102,7 @@ export default function Footer() {
 
         {/* CTA strip */}
 
+        <Reveal delay={160}>
         <div className="mt-16 flex flex-col items-start justify-between gap-6 rounded-3xl border border-[#d2d2d7] bg-white p-8 sm:flex-row sm:items-center dark:border-[#2c2c2e] dark:bg-[#1d1d1f]">
 
           <div>
@@ -128,14 +126,15 @@ export default function Footer() {
           </a>
 
         </div>
+        </Reveal>
 
         {/* Bottom bar */}
 
         <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-[#d2d2d7] pt-8 text-sm text-[#6e6e73] sm:flex-row dark:border-[#2c2c2e] dark:text-[#86868b]">
 
-          <p>© {new Date().getFullYear()} NovaStudio. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} NovaStudio. All rights reserved.</p>
 
-          <p>Designed & built in Chennai, India.</p>
+          <p>Designed &amp; built in Chennai, India.</p>
 
         </div>
 
