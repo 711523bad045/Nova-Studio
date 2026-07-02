@@ -17,11 +17,11 @@ export default function TrustedBy() {
             Inspired by modern product teams
           </p>
 
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-10 text-2xl font-bold text-slate-300">
+          <div className="mt-10 flex flex-wrap items-center justify-center gap-10 text-2xl font-bold text-slate-500 dark:text-slate-600">
             {companies.map((company) => (
               <span
                 key={company}
-                className="transition hover:text-slate-700"
+                className="transition hover:text-slate-900 dark:hover:text-white"
               >
                 {company}
               </span>

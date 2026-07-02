@@ -1,25 +1,40 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
+import ThemeProvider from "@/components/providers/ThemeProvider";
 import "./globals.css";
 
-const jakarta = Plus_Jakarta_Sans({
+const geistSans = Geist({
+  variable: "--font-geist-sans",
   subsets: ["latin"],
-  variable: "--font-jakarta",
+});
+
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
-  title: "Nova Studio | Creative Design Agency",
+  title: "Nova Studio | Premium Digital Design Agency",
   description:
-    "Nova Studio helps startups and businesses build modern digital experiences through UI/UX design, web development, branding, and product strategy.",
+    "Nova Studio builds modern websites, digital products and user experiences with Next.js, React, AI and modern web technologies.",
   keywords: [
     "Design Agency",
-    "UI UX",
     "Next.js",
-    "Web Design",
+    "React",
+    "TypeScript",
+    "Tailwind CSS",
+    "UI UX",
+    "Web Development",
     "Branding",
-    "Creative Studio",
+    "Portfolio",
+    "Digital Agency",
   ],
-  authors: [{ name: "Rajesh" }],
+  authors: [
+    {
+      name: "Rajesh N",
+    },
+  ],
+  creator: "Rajesh N",
 };
 
 export default function RootLayout({
@@ -28,9 +43,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className={`${jakarta.variable} font-sans bg-white text-slate-900`}>
-        {children}
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${geistSans.variable} ${geistMono.variable}`}
+    >
+      <body className="min-h-screen bg-white text-slate-900 transition-colors duration-300 dark:bg-slate-950 dark:text-white">
+        <ThemeProvider>
+          {children}
+        </ThemeProvider>
       </body>
     </html>
   );
